@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Post – CSS Box Model</title>
+
+  <style>
+
+    /* ══════════════════════════════════════════
+       BODY – Page ka overall look
+       background aur font set kar rahe hain
+    ══════════════════════════════════════════ */
+    body {
+      background-color: #f4f4f4;   /* halka grey background */
+      font-family: Georgia, serif; /* thoda elegant font */
+      color: #333;
+    }
+
+
+    /* ══════════════════════════════════════════
+       .blog-container – Beech mein ek white box
+       Ye ek CLASS hai (. se shuru hoti hai)
+       Sirf is box pe ye style lagegi
+    ══════════════════════════════════════════ */
+    .blog-container {
+      max-width: 700px;        /* zyada wide nahi hoga */
+      margin: 60px auto;       /* upar-neeche 60px, left-right auto = center */
+      background: white;
+      padding: 50px;           /* content ke andar 50px space */
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+
+    /* ══════════════════════════════════════════
+       .blog-title – Post ka heading
+       CLASS use ki hai taake sirf is h1 pe lage
+       (agar page mein aur h1 hote toh unhe affect na kare)
+    ══════════════════════════════════════════ */
+    .blog-title {
+      font-size: 2rem;
+      color: #1a1a2e;
+      margin-top: 0;           /* top pe extra space nahi chahiye */
+      margin-bottom: 8px;      /* title aur date ke beech thodi space */
+      line-height: 1.3;
+    }
+
+
+    /* ══════════════════════════════════════════
+       .blog-date – Date ka style
+       muted/grey color taake title se alag dikhe
+    ══════════════════════════════════════════ */
+    .blog-date {
+      font-size: 0.85rem;
+      color: #999;             /* halka grey */
+      margin-top: 0;
+      margin-bottom: 40px;     /* date aur pehle paragraph ke beech 40px */
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+
+    /* ══════════════════════════════════════════
+       .blog-para – Paragraphs ka style
+
+       ✅ YAHAN HAI ASLI TRICK:
+       margin-bottom: 50px  →  neeche 50px space
+       margin-top: 0        →  upar kuch nahi
+
+       Agar dono lagate (top bhi, bottom bhi)
+       toh "Collapsing Margins" ki wajah se
+       expected result nahi milta.
+
+       Sirf margin-bottom use karo = predictable spacing!
+    ══════════════════════════════════════════ */
+    .blog-para {
+      font-size: 1.05rem;
+      line-height: 1.8;        /* lines ke beech space – readability ke liye */
+      color: #444;
+      margin-top: 0;           /* ⬅️ upar se kuch nahi */
+      margin-bottom: 50px;     /* ⬅️ sirf neeche 50px — yahi clean spacing hai */
+    }
+
+
+    /* ══════════════════════════════════════════
+       Last paragraph ko extra neeche space
+       nahi chahiye — isliye margin-bottom: 0
+       (last-of-type = aakhri wala element)
+    ══════════════════════════════════════════ */
+    .blog-para:last-of-type {
+      margin-bottom: 0;
+    }
+
+
+    /* ══════════════════════════════════════════
+       .divider – Title aur content ke beech line
+       Ye sirf decoration hai, spacing ke liye NAHI
+    ══════════════════════════════════════════ */
+    .divider {
+      border: none;
+      border-top: 2px solid #eee;
+      margin: 0 0 35px 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!--
+    .blog-container = Ek white card jisme sab content hai
+    CLASS isliye use ki taake style reusable rahe
+  -->
+  <div class="blog-container">
+
+    <!-- Blog ka Title -->
+    <h1 class="blog-title">Why Every Developer Should Learn CSS Properly</h1>
+
+    <!-- Date: <time> tag semantically correct hai dates ke liye -->
+    <p class="blog-date">
+      <time datetime="2026-03-11">March 11, 2026</time>
+    </p>
+
+    <!-- Decorative line -->
+    <hr class="divider" />
+
+    <!--
+      PARAGRAPH 1
+      margin-bottom: 50px CSS se aa raha hai
+      Koi <br> ya empty div nahi — ye hai clean coding!
+    -->
+    <p class="blog-para">
+      CSS seekhna boring lagta hai jab tak tum sirf colors aur fonts ke baare mein sochte ho.
+      Lekin jab tum Box Model samajh lo — margin, padding, border — tab tumhara poora nazar
+      hi badal jaata hai. Har element ek box hai, aur tum us box ko control karte ho.
+      Ye woh moment hota hai jab web development actually fun lagni shuru hoti hai.
+    </p>
+
+    <!--
+      PARAGRAPH 2
+      Upar wali paragraph ka margin-bottom: 50px
+      neeche space bana raha hai — bilkul clean!
+    -->
+    <p class="blog-para">
+      Bahut se students spacing ke liye &lt;br&gt;&lt;br&gt; ya empty divs use karte hain.
+      Ye "jugaad" hai — kaam chala deta hai lekin maintainable nahi hota. Agar baad mein
+      spacing change karni ho toh har jagah manually dhundhna padega. CSS se spacing dene
+      ka fayda ye hai ke ek jagah badlo, poora page update ho jaata hai. Ye hai scalable code.
+    </p>
+
+    <!--
+      PARAGRAPH 3
+      Iske baad margin-bottom: 0 hai (last-of-type se)
+      taake white card ke neeche extra gap na aaye
+    -->
+    <p class="blog-para">
+      Aaj ka takeaway simple hai: spacing ke liye hamesha <strong>margin-bottom</strong> use karo
+      paragraphs par. Margin collapsing se bachne ke liye sirf ek direction mein margin lagao.
+      Padding content ke andar ki space ke liye hoti hai, margin bahar ke elements se door rehne
+      ke liye. Ye distinction yaad raho, aur tum 90% CSS layout problems khud solve kar sakte ho.
+    </p>
+
+  </div>
+
+</body>
+</html>
